@@ -21,14 +21,14 @@ if (!hash_equals(PURRNIA_KEY_HASH, hash('sha256', $key))) {
 
 if (($_POST['status'] ?? '') === '1') {
     echo 'site_dir: ' . (is_dir(PURRNIA_DIR) ? 'exists' : 'missing') . "\n";
-    foreach (['index.html', 'adventures.html', 'purrnia.php', 'about.php', 'purrnia-map-homepage.png', 'agent-mow.webp', 'peanut-mow.jpg'] as $f) {
+    foreach (['index.html', 'adventures.html', 'purrnia.php', 'about.php', 'purrnia-map-homepage.png', 'agent-mow.webp', 'peanut-mow.jpg', 'cactus.jpg'] as $f) {
         echo $f . ': ' . (is_file(PURRNIA_DIR . '/' . $f) ? filesize(PURRNIA_DIR . '/' . $f) . ' bytes' : 'MISSING') . "\n";
     }
     exit;
 }
 
 if (($_POST['syncfile'] ?? '') !== '') {
-    $allowed = ['index.html', 'adventures.html', 'purrnia.php', 'about.php', 'purrnia-map-homepage.png', 'agent-mow.webp', 'peanut-mow.jpg'];
+    $allowed = ['index.html', 'adventures.html', 'purrnia.php', 'about.php', 'purrnia-map-homepage.png', 'agent-mow.webp', 'peanut-mow.jpg', 'cactus.jpg'];
     $f = (string) $_POST['syncfile'];
     if (!in_array($f, $allowed, true)) {
         exit("file not in allowlist\n");
