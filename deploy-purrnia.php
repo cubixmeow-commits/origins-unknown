@@ -21,14 +21,14 @@ if (!hash_equals(PURRNIA_KEY_HASH, hash('sha256', $key))) {
 
 if (($_POST['status'] ?? '') === '1') {
     echo 'site_dir: ' . (is_dir(PURRNIA_DIR) ? 'exists' : 'missing') . "\n";
-    foreach (['index.html', 'adventures.html', 'building-purrnia.html', 'purrnia.php', 'about.php', 'movies.php', '.user.ini', 'purrnia-map-homepage.png', 'agent-mow.webp', 'peanut-mow.jpg', 'cactus.jpg', 'mr-meow.jpg', 'mrs-meow.jpg', 'angus.jpg', 'templeton.jpg', 'maya.jpg', 'garro.jpg', 'tony.jpg', 'brappie.jpg', 'group-scene.jpg'] as $f) {
+    foreach (['index.html', 'adventures.html', 'building-purrnia.html', 'purrnia.php', 'about.php', 'movies.php', 'watermelonmowmoney/dashboard.html', '.user.ini', 'purrnia-map-homepage.png', 'agent-mow.webp', 'peanut-mow.jpg', 'cactus.jpg', 'mr-meow.jpg', 'mrs-meow.jpg', 'angus.jpg', 'templeton.jpg', 'maya.jpg', 'garro.jpg', 'tony.jpg', 'brappie.jpg', 'group-scene.jpg'] as $f) {
         echo $f . ': ' . (is_file(PURRNIA_DIR . '/' . $f) ? filesize(PURRNIA_DIR . '/' . $f) . ' bytes' : 'MISSING') . "\n";
     }
     exit;
 }
 
 if (($_POST['syncfile'] ?? '') !== '') {
-    $allowed = ['index.html', 'adventures.html', 'building-purrnia.html', 'purrnia.php', 'about.php', 'movies.php', '.user.ini', 'purrnia-map-homepage.png', 'agent-mow.webp', 'peanut-mow.jpg', 'cactus.jpg', 'mr-meow.jpg', 'mrs-meow.jpg', 'angus.jpg', 'templeton.jpg', 'maya.jpg', 'garro.jpg', 'tony.jpg', 'brappie.jpg', 'group-scene.jpg'];
+    $allowed = ['index.html', 'adventures.html', 'building-purrnia.html', 'purrnia.php', 'about.php', 'movies.php', 'watermelonmowmoney/dashboard.html', '.user.ini', 'purrnia-map-homepage.png', 'agent-mow.webp', 'peanut-mow.jpg', 'cactus.jpg', 'mr-meow.jpg', 'mrs-meow.jpg', 'angus.jpg', 'templeton.jpg', 'maya.jpg', 'garro.jpg', 'tony.jpg', 'brappie.jpg', 'group-scene.jpg'];
     $f = (string) $_POST['syncfile'];
     if (!in_array($f, $allowed, true)) {
         exit("file not in allowlist\n");
@@ -40,6 +40,10 @@ if (($_POST['syncfile'] ?? '') !== '') {
     }
     if (!is_dir(PURRNIA_DIR)) {
         mkdir(PURRNIA_DIR, 0775, true);
+    }
+    $parent = dirname(PURRNIA_DIR . '/' . $f);
+    if (!is_dir($parent)) {
+        mkdir($parent, 0775, true);
     }
     $tmp = PURRNIA_DIR . '/' . $f . '.tmp';
     if (file_put_contents($tmp, $data) === false || !rename($tmp, PURRNIA_DIR . '/' . $f)) {
